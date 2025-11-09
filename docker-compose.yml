@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: flowbit_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  vanna:
+    build: ./services/vanna
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/flowbit_dev
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+volumes:
+  db_data:

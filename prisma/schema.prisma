@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Vendor {
+  id        String   @id @default(cuid())
+  name      String
+  taxId     String?  @unique
+  email     String?
+  createdAt DateTime @default(now())
+  invoices  Invoice[]
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  createdAt DateTime @default(now())
+  invoices  Invoice[]
+}
+
+model Invoice {
+  id            String    @id @default(cuid())
+  externalId    String?   @unique
+  invoiceNumber String?
+  vendorId      String
+  customerId    String?
+  issueDate     DateTime?
+  dueDate       DateTime?
+  currency      String?
+  totalAmount   Decimal?   @db.Decimal(18,2)
+  status        String?
+  createdAt     DateTime  @default(now())
+  vendor        Vendor    @relation(fields: [vendorId], references: [id])
+  customer      Customer? @relation(fields: [customerId], references: [id])
+  lineItems     LineItem[]
+  payments      Payment[]
+}
+
+model LineItem {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  description String?
+  quantity    Float?
+  unitPrice   Decimal?  @db.Decimal(18,2)
+  amount      Decimal?  @db.Decimal(18,2)
+  category    String?
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+}
+
+model Payment {
+  id         String   @id @default(cuid())
+  invoiceId  String
+  paidAt     DateTime?
+  amount     Decimal?  @db.Decimal(18,2)
+  method     String?
+  invoice    Invoice  @relation(fields: [invoiceId], references: [id])
+}

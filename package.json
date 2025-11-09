@@ -1,0 +1,7 @@
+{
+  "name": "flowbit-monorepo-ready",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}

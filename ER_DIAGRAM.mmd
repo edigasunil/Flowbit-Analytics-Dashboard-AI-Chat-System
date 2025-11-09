@@ -1,0 +1,39 @@
+
+erDiagram
+    VENDOR ||--o{ INVOICE : issues
+    CUSTOMER ||--o{ INVOICE : receives
+    INVOICE ||--o{ LINEITEM : contains
+    INVOICE ||--o{ PAYMENT : paid_by
+
+    VENDOR {
+      String id
+      String name
+      String taxId
+    }
+    CUSTOMER {
+      String id
+      String name
+    }
+    INVOICE {
+      String id
+      String invoiceNumber
+      Date issueDate
+      Date dueDate
+      Decimal totalAmount
+      String status
+      String vendorId
+      String customerId
+    }
+    LINEITEM {
+      String id
+      String invoiceId
+      String description
+      Decimal amount
+      String category
+    }
+    PAYMENT {
+      String id
+      String invoiceId
+      Decimal amount
+      Date paidAt
+    }
